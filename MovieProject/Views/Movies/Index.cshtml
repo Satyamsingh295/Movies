@@ -1,0 +1,603 @@
+﻿@model MovieApp.Models.ViewModels.MovieIndexViewModel
+
+@{
+    ViewData["Title"] = "Movies - CINEVERSE";
+}
+
+<style>
+    /* ===== PAGE HEADER ===== */
+    .page-header {
+        background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        padding: 4rem 0;
+        border-bottom: 1px solid var(--border-color);
+        margin-bottom: 3rem;
+    }
+
+    .page-title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+        .page-title span {
+            color: var(--accent);
+        }
+
+    .page-description {
+        color: var(--text-secondary);
+        font-size: 1.2rem;
+        max-width: 600px;
+        line-height: 1.6;
+    }
+
+    /* ===== FILTERS SECTION ===== */
+    .filters-section {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        padding: 2rem;
+        margin-bottom: 2rem;
+        border-radius: 0;
+    }
+
+    .filters-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .filter-group {
+        position: relative;
+    }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+    .filter-input, .filter-select {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        background: var(--input-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text-primary);
+        font-size: 0.95rem;
+        transition: var(--transition);
+    }
+
+        .filter-input:focus, .filter-select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+    .filter-select {
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+    }
+
+    .filter-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .results-count {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+    }
+
+        .results-count strong {
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+    .filter-buttons {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .btn-reset {
+        background: transparent;
+        border: 1px solid var(--border-color);
+        color: var(--text-secondary);
+        padding: 0.75rem 1.5rem;
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+        .btn-reset:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+    /* ===== SORT BAR ===== */
+    .sort-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .sort-select {
+        padding: 0.5rem 2rem 0.5rem 1rem;
+        background: var(--input-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text-primary);
+        font-size: 0.9rem;
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.5rem center;
+    }
+
+    .view-toggle {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .view-btn {
+        background: transparent;
+        border: 1px solid var(--border-color);
+        color: var(--text-secondary);
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+        .view-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .view-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+    /* ===== MOVIE GRID ===== */
+    .movies-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+        .movies-grid.list-view {
+            grid-template-columns: 1fr;
+        }
+
+            .movies-grid.list-view .movie-card {
+                display: grid;
+                grid-template-columns: 200px 1fr;
+                gap: 2rem;
+            }
+
+            .movies-grid.list-view .movie-poster {
+                width: 200px;
+                height: 300px;
+            }
+
+    .movie-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        transition: var(--transition);
+        cursor: pointer;
+        position: relative;
+    }
+
+        .movie-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: var(--shadow-lg);
+        }
+
+    .movie-badge {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        background: var(--accent);
+        color: white;
+        padding: 0.25rem 1rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        z-index: 2;
+    }
+
+    .movie-poster {
+        width: 100%;
+        aspect-ratio: 2/3;
+        object-fit: cover;
+        border-bottom: 1px solid var(--border-color);
+        transition: transform 0.3s ease;
+    }
+
+    .movie-card:hover .movie-poster {
+        transform: scale(1.02);
+    }
+
+    .movie-info {
+        padding: 1.5rem;
+    }
+
+    .movie-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--text-primary);
+    }
+
+    .movie-meta {
+        display: flex;
+        justify-content: space-between;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .movie-rating {
+        color: #fbbf24;
+        display: flex;
+        align-items: center;
+        gap: 0.2rem;
+    }
+
+    .movie-genres {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+    }
+
+    .genre-tag {
+        background: var(--bg-hover);
+        color: var(--text-secondary);
+        padding: 0.2rem 0.8rem;
+        font-size: 0.75rem;
+        border: 1px solid var(--border-color);
+    }
+
+    .movie-description {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        line-height: 1.6;
+        margin-top: 1rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    /* ===== PAGINATION ===== */
+    .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 3rem;
+    }
+
+    .page-item {
+        list-style: none;
+    }
+
+    .page-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 40px;
+        height: 40px;
+        padding: 0 0.5rem;
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: var(--transition);
+        font-size: 0.9rem;
+    }
+
+        .page-link:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+    .page-item.active .page-link {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: white;
+    }
+
+    /* ===== EMPTY STATE ===== */
+    .empty-state {
+        text-align: center;
+        padding: 4rem;
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        margin: 3rem 0;
+    }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+    /* ===== RESPONSIVE ===== */
+    @@media (max-width: 1024px) {
+        .movies-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .page-title {
+            font-size: 2.5rem;
+        }
+
+        .filters-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .filter-actions {
+            flex-direction: column;
+            gap: 1rem;
+            align-items: stretch;
+        }
+
+        .movies-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+            .movies-grid.list-view .movie-card {
+                grid-template-columns: 1fr;
+            }
+
+            .movies-grid.list-view .movie-poster {
+                width: 100%;
+                height: auto;
+            }
+
+        .sort-bar {
+            flex-direction: column;
+            gap: 1rem;
+            align-items: stretch;
+        }
+    }
+</style>
+
+<!-- Page Header -->
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">
+            <span>MOVIES</span> COLLECTION
+        </h1>
+        <p class="page-description">
+            Explore our extensive library of films from classic masterpieces to the latest blockbusters.
+        </p>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Filters Section -->
+    <div class="filters-section">
+        <form asp-action="Index" method="get" id="filterForm">
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label><i class="bi bi-search"></i> SEARCH</label>
+                    <input type="text" name="searchString" class="filter-input" placeholder="Search by title..." value="@Model.SearchString">
+                </div>
+
+                <div class="filter-group">
+                    <label><i class="bi bi-tags"></i> GENRE</label>
+                    <select name="genreId" class="filter-select">
+                        <option value="">All Genres</option>
+                        @foreach (var genre in Model.Genres)
+                        {
+                            <option value="@genre.Id" selected="@(genre.Id == Model.SelectedGenreId)">
+                                @genre.Name
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label><i class="bi bi-calendar"></i> YEAR</label>
+                    <select name="year" class="filter-select">
+                        <option value="">All Years</option>
+                        @for (int year = DateTime.Now.Year; year >= 1900; year--)
+                        {
+                            <option value="@year">@year</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label><i class="bi bi-star"></i> MIN RATING</label>
+                    <select name="minRating" class="filter-select">
+                        <option value="">Any Rating</option>
+                        <option value="9">9+</option>
+                        <option value="8">8+</option>
+                        <option value="7">7+</option>
+                        <option value="6">6+</option>
+                        <option value="5">5+</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="filter-actions">
+                <div class="results-count">
+                    <strong>@Model.Movies.Count()</strong> movies found
+                </div>
+
+                <div class="filter-buttons">
+                    <button type="submit" class="btn-primary btn">APPLY FILTERS</button>
+                    <a href="@Url.Action("Index")" class="btn-reset">RESET</a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Sort Bar -->
+    <div class="sort-bar">
+        <div>
+            <select class="sort-select" onchange="updateSort(this.value)">
+                <option value="popularity">Sort by: Popularity</option>
+                <option value="rating">Sort by: Rating</option>
+                <option value="releaseDate">Sort by: Release Date</option>
+                <option value="title">Sort by: Title A-Z</option>
+            </select>
+        </div>
+
+        <div class="view-toggle">
+            <button class="view-btn active" onclick="toggleView('grid')" id="gridView"><i class="bi bi-grid-3x3-gap-fill"></i></button>
+            <button class="view-btn" onclick="toggleView('list')" id="listView"><i class="bi bi-list"></i></button>
+        </div>
+    </div>
+
+    <!-- Movies Grid -->
+    @if (!Model.Movies.Any())
+    {
+        <div class="empty-state">
+            <i class="bi bi-film"></i>
+            <h3>No Movies Found</h3>
+            <p>Try adjusting your filters or search criteria</p>
+            <a href="@Url.Action("Index")" class="btn-primary btn">CLEAR FILTERS</a>
+        </div>
+    }
+    else
+    {
+        <div class="movies-grid" id="moviesContainer">
+            @foreach (var movie in Model.Movies)
+            {
+                <div class="movie-card" onclick="location.href='@Url.Action("Details", new { id = movie.Id })'">
+                    @if (movie.VoteAverage >= 8)
+                    {
+                        <div class="movie-badge">
+                            <i class="bi bi-star-fill"></i> TOP RATED
+                        </div>
+                    }
+                    <img src="@(movie.PosterPath ?? "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80")"
+                         alt="@movie.Title" class="movie-poster">
+                    <div class="movie-info">
+                        <h3 class="movie-title">@movie.Title</h3>
+                        <div class="movie-meta">
+                            <span><i class="bi bi-calendar"></i> @(movie.ReleaseDate?.Year ?? 2024)</span>
+                            <span class="movie-rating">
+                                <i class="bi bi-star-fill"></i> @(movie.VoteAverage?.ToString("F1") ?? "0.0")
+                            </span>
+                        </div>
+                        <div class="movie-genres">
+                            @if (movie.MovieGenres != null && movie.MovieGenres.Any())
+                            {
+                                @foreach (var mg in movie.MovieGenres.Take(2))
+                                {
+                                    <span class="genre-tag">@mg.Genre?.Name</span>
+                                }
+                            }
+                            else
+                            {
+                                <span class="genre-tag">Action</span>
+                                <span class="genre-tag">Drama</span>
+                            }
+                        </div>
+                        <p class="movie-description">
+                            @(movie.Overview ?? "No description available for this movie.")
+                        </p>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <!-- Pagination -->
+    @if (Model.Movies.Count() > 12)
+    {
+        <nav class="pagination">
+            <ul style="display: flex; gap: 0.5rem; list-style: none;">
+                <li class="page-item"><a href="#" class="page-link"><i class="bi bi-chevron-left"></i></a></li>
+                <li class="page-item active"><a href="#" class="page-link">1</a></li>
+                <li class="page-item"><a href="#" class="page-link">2</a></li>
+                <li class="page-item"><a href="#" class="page-link">3</a></li>
+                <li class="page-item"><a href="#" class="page-link">4</a></li>
+                <li class="page-item"><a href="#" class="page-link">5</a></li>
+                <li class="page-item"><a href="#" class="page-link"><i class="bi bi-chevron-right"></i></a></li>
+            </ul>
+        </nav>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        // View toggle functionality
+        function toggleView(view) {
+            const container = document.getElementById('moviesContainer');
+            const gridBtn = document.getElementById('gridView');
+            const listBtn = document.getElementById('listView');
+
+            if (view === 'grid') {
+                container.classList.remove('list-view');
+                gridBtn.classList.add('active');
+                listBtn.classList.remove('active');
+                localStorage.setItem('movieView', 'grid');
+            } else {
+                container.classList.add('list-view');
+                listBtn.classList.add('active');
+                gridBtn.classList.remove('active');
+                localStorage.setItem('movieView', 'list');
+            }
+        }
+
+        // Load saved view preference
+        const savedView = localStorage.getItem('movieView');
+        if (savedView === 'list') {
+            toggleView('list');
+        }
+
+        // Sort functionality
+        function updateSort(value) {
+            const url = new URL(window.location.href);
+            url.searchParams.set('sortBy', value);
+            window.location.href = url.toString();
+        }
+
+        // Animated hover effects
+        document.querySelectorAll('.movie-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-8px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+}

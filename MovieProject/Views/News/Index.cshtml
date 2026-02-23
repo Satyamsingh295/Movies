@@ -1,0 +1,529 @@
+﻿@{
+    ViewData["Title"] = "News - CINEVERSE";
+}
+
+<style>
+    /* ===== PAGE HEADER ===== */
+    .page-header {
+        padding: 4rem 0;
+        border-bottom: 1px solid var(--border-color);
+        margin-bottom: 3rem;
+    }
+
+    .page-title {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+        .page-title span {
+            color: var(--accent);
+        }
+
+    .page-description {
+        color: var(--text-secondary);
+        font-size: 1.2rem;
+        max-width: 600px;
+    }
+
+    /* ===== FEATURED NEWS ===== */
+    .featured-news {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-bottom: 4rem;
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+    }
+
+    .featured-image {
+        height: 400px;
+        overflow: hidden;
+    }
+
+        .featured-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .featured-image:hover img {
+            transform: scale(1.05);
+        }
+
+    .featured-content {
+        padding: 3rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .featured-badge {
+        display: inline-block;
+        background: var(--accent);
+        color: white;
+        padding: 0.3rem 1rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+        width: fit-content;
+    }
+
+    .featured-content h2 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .featured-meta {
+        display: flex;
+        gap: 2rem;
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+    }
+
+        .featured-meta i {
+            color: var(--accent);
+            margin-right: 0.3rem;
+        }
+
+    .featured-excerpt {
+        color: var(--text-secondary);
+        line-height: 1.8;
+        margin-bottom: 2rem;
+    }
+
+    /* ===== NEWS GRID ===== */
+    .news-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        margin-bottom: 4rem;
+    }
+
+    .news-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        transition: var(--transition);
+        cursor: pointer;
+    }
+
+        .news-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+    .news-thumbnail {
+        height: 200px;
+        overflow: hidden;
+    }
+
+        .news-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+    .news-card:hover .news-thumbnail img {
+        transform: scale(1.05);
+    }
+
+    .news-content {
+        padding: 1.5rem;
+    }
+
+    .news-category {
+        display: inline-block;
+        background: rgba(59, 130, 246, 0.1);
+        color: var(--accent);
+        padding: 0.2rem 1rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-bottom: 0.8rem;
+        border: 1px solid var(--accent);
+    }
+
+    .news-content h3 {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 0.8rem;
+        line-height: 1.4;
+    }
+
+    .news-meta {
+        display: flex;
+        gap: 1rem;
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        margin-bottom: 1rem;
+    }
+
+        .news-meta i {
+            color: var(--accent);
+            margin-right: 0.2rem;
+        }
+
+    .news-excerpt {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .read-more {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        transition: gap 0.2s ease;
+    }
+
+        .read-more:hover {
+            gap: 0.5rem;
+        }
+
+    /* ===== CATEGORY FILTER ===== */
+    .category-filter {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 3rem;
+        flex-wrap: wrap;
+    }
+
+    .filter-btn {
+        background: transparent;
+        border: 1px solid var(--border-color);
+        color: var(--text-secondary);
+        padding: 0.6rem 1.5rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+    /* ===== NEWSLETTER SECTION ===== */
+    .newsletter-section {
+        padding: 4rem;
+        background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+        border: 1px solid var(--border-color);
+        text-align: center;
+        margin-bottom: 4rem;
+    }
+
+        .newsletter-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter-section p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+    .newsletter-form {
+        display: flex;
+        gap: 1rem;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    /* ===== PAGINATION ===== */
+    .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 3rem;
+    }
+
+    .page-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 40px;
+        height: 40px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: var(--transition);
+    }
+
+        .page-link:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+    .page-item.active .page-link {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: white;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @@media (max-width: 1024px) {
+        .featured-news {
+            grid-template-columns: 1fr;
+        }
+
+        .featured-image {
+            height: 300px;
+        }
+
+        .news-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .page-title {
+            font-size: 2.5rem;
+        }
+
+        .featured-content {
+            padding: 2rem;
+        }
+
+            .featured-content h2 {
+                font-size: 2rem;
+            }
+
+        .news-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .newsletter-form {
+            flex-direction: column;
+        }
+
+        .category-filter {
+            justify-content: center;
+        }
+    }
+</style>
+
+<!-- Page Header -->
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">
+            <span>LATEST</span> NEWS
+        </h1>
+        <p class="page-description">
+            Stay updated with the latest announcements, movie releases, and industry news from CINEVERSE.
+        </p>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Category Filter -->
+    <div class="category-filter">
+        <button class="filter-btn active">ALL NEWS</button>
+        <button class="filter-btn">MOVIES</button>
+        <button class="filter-btn">TV SHOWS</button>
+        <button class="filter-btn">INDUSTRY</button>
+        <button class="filter-btn">AWARDS</button>
+        <button class="filter-btn">ANNOUNCEMENTS</button>
+    </div>
+
+    <!-- Featured News -->
+    <div class="featured-news">
+        <div class="featured-image">
+            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Featured News">
+        </div>
+        <div class="featured-content">
+            <span class="featured-badge">BREAKING NEWS</span>
+            <h2>DUNE: PART TWO BREAKS BOX OFFICE RECORDS</h2>
+            <div class="featured-meta">
+                <span><i class="bi bi-calendar"></i> March 15, 2024</span>
+                <span><i class="bi bi-person"></i> By Sarah Johnson</span>
+                <span><i class="bi bi-chat"></i> 245 Comments</span>
+            </div>
+            <p class="featured-excerpt">
+                Denis Villeneuve's epic sequel has surpassed all expectations, grossing over $500 million worldwide in its opening weekend. The film has received critical acclaim for its visual effects, performances, and storytelling.
+            </p>
+            <a href="#" class="read-more">READ FULL ARTICLE <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </div>
+
+    <!-- News Grid -->
+    <div class="news-grid">
+        <!-- News Card 1 -->
+        <div class="news-card">
+            <div class="news-thumbnail">
+                <img src="https://images.unsplash.com/photo-1598899134739-24c46f58b9c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="News">
+            </div>
+            <div class="news-content">
+                <span class="news-category">MOVIES</span>
+                <h3>Christopher Nolan's Next Film Gets Release Date</h3>
+                <div class="news-meta">
+                    <span><i class="bi bi-calendar"></i> March 12, 2024</span>
+                    <span><i class="bi bi-person"></i> By Mike Chen</span>
+                </div>
+                <p class="news-excerpt">
+                    The acclaimed director's upcoming project, rumored to be a sci-fi epic, is set for a July 2025 release with IMAX cameras.
+                </p>
+                <a href="#" class="read-more">READ MORE <i class="bi bi-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <!-- News Card 2 -->
+        <div class="news-card">
+            <div class="news-thumbnail">
+                <img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="News">
+            </div>
+            <div class="news-content">
+                <span class="news-category">TV SHOWS</span>
+                <h3>House of the Dragon Season 3 Confirmed</h3>
+                <div class="news-meta">
+                    <span><i class="bi bi-calendar"></i> March 10, 2024</span>
+                    <span><i class="bi bi-person"></i> By Emma Watson</span>
+                </div>
+                <p class="news-excerpt">
+                    HBO has officially renewed the hit series for a third season, with production expected to begin later this year.
+                </p>
+                <a href="#" class="read-more">READ MORE <i class="bi bi-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <!-- News Card 3 -->
+        <div class="news-card">
+            <div class="news-thumbnail">
+                <img src="https://images.unsplash.com/photo-1574267432553-4b462808be0f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="News">
+            </div>
+            <div class="news-content">
+                <span class="news-category">AWARDS</span>
+                <h3>Oscar Nominations 2024: Full List Revealed</h3>
+                <div class="news-meta">
+                    <span><i class="bi bi-calendar"></i> March 8, 2024</span>
+                    <span><i class="bi bi-person"></i> By David Lee</span>
+                </div>
+                <p class="news-excerpt">
+                    'Oppenheimer' leads with 13 nominations, followed by 'Poor Things' and 'Killers of the Flower Moon'.
+                </p>
+                <a href="#" class="read-more">READ MORE <i class="bi bi-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <!-- News Card 4 -->
+        <div class="news-card">
+            <div class="news-thumbnail">
+                <img src="https://images.unsplash.com/photo-1543536448-d209d2d13a1c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="News">
+            </div>
+            <div class="news-content">
+                <span class="news-category">INDUSTRY</span>
+                <h3>Streaming Wars: New Players Enter the Market</h3>
+                <div class="news-meta">
+                    <span><i class="bi bi-calendar"></i> March 5, 2024</span>
+                    <span><i class="bi bi-person"></i> By Lisa Park</span>
+                </div>
+                <p class="news-excerpt">
+                    Two major tech companies announce their entry into the streaming space, promising innovative features and exclusive content.
+                </p>
+                <a href="#" class="read-more">READ MORE <i class="bi bi-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <!-- News Card 5 -->
+        <div class="news-card">
+            <div class="news-thumbnail">
+                <img src="https://images.unsplash.com/photo-1534447677768-be436bb8a87b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="News">
+            </div>
+            <div class="news-content">
+                <span class="news-category">MOVIES</span>
+                <h3>Marvel Studios Announces Phase 6 Slate</h3>
+                <div class="news-meta">
+                    <span><i class="bi bi-calendar"></i> March 3, 2024</span>
+                    <span><i class="bi bi-person"></i> By Tom Holland</span>
+                </div>
+                <p class="news-excerpt">
+                    The studio revealed plans for 'Avengers: Secret Wars', 'Fantastic Four', and several other highly anticipated projects.
+                </p>
+                <a href="#" class="read-more">READ MORE <i class="bi bi-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <!-- News Card 6 -->
+        <div class="news-card">
+            <div class="news-thumbnail">
+                <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="News">
+            </div>
+            <div class="news-content">
+                <span class="news-category">ANNOUNCEMENTS</span>
+                <h3>CINEVERSE Reaches 1 Million Subscribers</h3>
+                <div class="news-meta">
+                    <span><i class="bi bi-calendar"></i> March 1, 2024</span>
+                    <span><i class="bi bi-person"></i> By Chattanya</span>
+                </div>
+                <p class="news-excerpt">
+                    We're thrilled to announce that CINEVERSE has hit the 1 million subscriber milestone. Thank you for your support!
+                </p>
+                <a href="#" class="read-more">READ MORE <i class="bi bi-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Newsletter Section -->
+    <div class="newsletter-section">
+        <h2>STAY IN THE KNOW</h2>
+        <p>Subscribe to our newsletter for the latest news and updates delivered to your inbox.</p>
+        <div class="newsletter-form">
+            <input type="email" class="newsletter-input" placeholder="Enter your email">
+            <button class="btn-primary" onclick="alert('Thank you for subscribing!')">SUBSCRIBE</button>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    <nav class="pagination">
+        <ul style="display: flex; gap: 0.5rem; list-style: none;">
+            <li class="page-item"><a href="#" class="page-link"><i class="bi bi-chevron-left"></i></a></li>
+            <li class="page-item active"><a href="#" class="page-link">1</a></li>
+            <li class="page-item"><a href="#" class="page-link">2</a></li>
+            <li class="page-item"><a href="#" class="page-link">3</a></li>
+            <li class="page-item"><a href="#" class="page-link">4</a></li>
+            <li class="page-item"><a href="#" class="page-link">5</a></li>
+            <li class="page-item"><a href="#" class="page-link"><i class="bi bi-chevron-right"></i></a></li>
+        </ul>
+    </nav>
+</div>
+
+@section Scripts {
+    <script>
+        // Filter buttons functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                // Add filtering logic here
+            });
+        });
+
+        // News card hover effects
+        document.querySelectorAll('.news-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+}

@@ -1,0 +1,51 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using MovieApp.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    var user = await UserManager.GetUserAsync(User);
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <img src="@(user?.ProfilePictureUrl ?? "https://via.placeholder.com/32")"
+                 alt="Profile" class="rounded-circle me-1" width="32" height="32">
+            @(user?.FirstName ?? "User")
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+                <a class="dropdown-item" asp-controller="Profile" asp-action="Index">
+                    <i class="bi bi-person"></i> Profile
+                </a>
+            </li>
+            <li>
+                <a class="dropdown-item" asp-controller="Profile" asp-action="Watchlist">
+                    <i class="bi bi-bookmark"></i> Watchlist
+                </a>
+            </li>
+            <li>
+                <a class="dropdown-item" asp-controller="Profile" asp-action="Favorites">
+                    <i class="bi bi-heart"></i> Favorites
+                </a>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+                <form asp-controller="Account" asp-action="Logout" method="post" id="logoutForm">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="dropdown-item text-danger">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </button>
+                </form>
+            </li>
+        </ul>
+    </li>
+}
+else
+{
+    <li class="nav-item">
+        <a class="nav-link" asp-controller="Account" asp-action="Login">Login</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" asp-controller="Account" asp-action="Register">Register</a>
+    </li>
+}

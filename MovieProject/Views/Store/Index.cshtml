@@ -1,0 +1,757 @@
+﻿@{
+    ViewData["Title"] = "Store - CINEVERSE";
+}
+
+<style>
+    /* ===== PAGE HEADER ===== */
+    .page-header {
+        padding: 4rem 0;
+        border-bottom: 1px solid var(--border-color);
+        margin-bottom: 3rem;
+    }
+
+    .page-title {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+        .page-title span {
+            color: var(--accent);
+        }
+
+    .page-description {
+        color: var(--text-secondary);
+        font-size: 1.2rem;
+        max-width: 600px;
+    }
+
+    /* ===== CATEGORY TABS ===== */
+    .category-tabs {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 3rem;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 0.5rem;
+    }
+
+    .category-tab {
+        padding: 0.8rem 2rem;
+        background: transparent;
+        border: none;
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+        .category-tab:hover {
+            color: var(--text-primary);
+        }
+
+        .category-tab.active {
+            color: var(--accent);
+            border-bottom: 2px solid var(--accent);
+        }
+
+    /* ===== FEATURED PRODUCT ===== */
+    .featured-product {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        margin-bottom: 4rem;
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+    }
+
+    .product-image {
+        height: 400px;
+        overflow: hidden;
+    }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .product-details {
+        padding: 3rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .product-badge {
+        display: inline-block;
+        background: var(--accent);
+        color: white;
+        padding: 0.3rem 1rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+        width: fit-content;
+    }
+
+    .product-details h2 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .product-price {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 1.5rem;
+    }
+
+    .product-description {
+        color: var(--text-secondary);
+        line-height: 1.8;
+        margin-bottom: 2rem;
+    }
+
+    .product-meta {
+        display: flex;
+        gap: 2rem;
+        margin-bottom: 2rem;
+        color: var(--text-secondary);
+    }
+
+        .product-meta i {
+            color: var(--accent);
+            margin-right: 0.3rem;
+        }
+
+    .product-actions {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .btn-cart {
+        background: var(--accent);
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+        .btn-cart:hover {
+            background: var(--accent-hover);
+        }
+
+    .btn-wishlist {
+        background: transparent;
+        border: 1px solid var(--border-color);
+        color: var(--text-primary);
+        padding: 1rem 2rem;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+        .btn-wishlist:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+    /* ===== PRODUCTS GRID ===== */
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        margin-bottom: 4rem;
+    }
+
+    .product-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        transition: var(--transition);
+        cursor: pointer;
+        position: relative;
+    }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+    .product-card-badge {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        background: var(--accent);
+        color: white;
+        padding: 0.25rem 1rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        z-index: 2;
+    }
+
+        .product-card-badge.sale {
+            background: var(--accent-danger);
+        }
+
+        .product-card-badge.new {
+            background: var(--accent-success);
+        }
+
+    .product-thumbnail {
+        height: 250px;
+        overflow: hidden;
+    }
+
+        .product-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+    .product-card:hover .product-thumbnail img {
+        transform: scale(1.05);
+    }
+
+    .product-card-content {
+        padding: 1.5rem;
+    }
+
+        .product-card-content h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+    .product-card-category {
+        color: var(--text-secondary);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+    }
+
+    .product-card-price {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 0.5rem;
+    }
+
+        .product-card-price .original {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-decoration: line-through;
+            margin-left: 0.5rem;
+        }
+
+    .product-rating {
+        color: gold;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 0.2rem;
+    }
+
+    .product-actions-card {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    .btn-add-cart {
+        flex: 1;
+        background: var(--accent);
+        color: white;
+        border: none;
+        padding: 0.6rem;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+        .btn-add-cart:hover {
+            background: var(--accent-hover);
+        }
+
+    .btn-quick-view {
+        width: 40px;
+        background: transparent;
+        border: 1px solid var(--border-color);
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+        .btn-quick-view:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+    /* ===== FILTER SIDEBAR ===== */
+    .shop-layout {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        gap: 2rem;
+        margin-bottom: 4rem;
+    }
+
+    .filter-sidebar {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        padding: 1.5rem;
+        height: fit-content;
+    }
+
+    .filter-section {
+        margin-bottom: 2rem;
+    }
+
+        .filter-section h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+    .filter-option {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+        color: var(--text-secondary);
+        cursor: pointer;
+    }
+
+        .filter-option input[type="checkbox"] {
+            accent-color: var(--accent);
+            width: 16px;
+            height: 16px;
+        }
+
+    .price-range {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+    }
+
+    .price-input {
+        width: 80px;
+        padding: 0.5rem;
+        background: var(--input-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text-primary);
+    }
+
+    .apply-filter {
+        width: 100%;
+        padding: 0.8rem;
+        background: var(--accent);
+        color: white;
+        border: none;
+        cursor: pointer;
+        margin-top: 1rem;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @@media (max-width: 1024px) {
+        .shop-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .products-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .featured-product {
+            grid-template-columns: 1fr;
+        }
+
+        .products-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .product-actions {
+            flex-direction: column;
+        }
+
+        .category-tabs {
+            flex-wrap: wrap;
+        }
+    }
+</style>
+
+<!-- Page Header -->
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">
+            <span>OFFICIAL</span> STORE
+        </h1>
+        <p class="page-description">
+            Shop exclusive CINEVERSE merchandise, collectibles, and limited edition items.
+        </p>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Category Tabs -->
+    <div class="category-tabs">
+        <button class="category-tab active">ALL PRODUCTS</button>
+        <button class="category-tab">APPAREL</button>
+        <button class="category-tab">POSTERS</button>
+        <button class="category-tab">COLLECTIBLES</button>
+        <button class="category-tab">BLU-RAY</button>
+        <button class="category-tab">ACCESSORIES</button>
+    </div>
+
+    <!-- Shop Layout -->
+    <div class="shop-layout">
+        <!-- Filter Sidebar -->
+        <div class="filter-sidebar">
+            <h3 style="font-size: 1.2rem; margin-bottom: 1.5rem;">FILTERS</h3>
+
+            <div class="filter-section">
+                <h4>CATEGORY</h4>
+                <label class="filter-option">
+                    <input type="checkbox" checked> Apparel
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox"> Posters
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox"> Collectibles
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox"> Blu-ray
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox"> Accessories
+                </label>
+            </div>
+
+            <div class="filter-section">
+                <h4>PRICE RANGE</h4>
+                <div class="price-range">
+                    <input type="number" class="price-input" placeholder="Min" value="0">
+                    <span>-</span>
+                    <input type="number" class="price-input" placeholder="Max" value="1000">
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h4>RATING</h4>
+                <label class="filter-option">
+                    <input type="checkbox"> ★★★★★ & up
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox"> ★★★★ & up
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox"> ★★★ & up
+                </label>
+            </div>
+
+            <button class="apply-filter">APPLY FILTERS</button>
+        </div>
+
+        <!-- Products Grid -->
+        <div>
+            <!-- Featured Product -->
+            <div class="featured-product">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Featured Product">
+                </div>
+                <div class="product-details">
+                    <span class="product-badge">LIMITED EDITION</span>
+                    <h2>DUNE: PART TWO COLLECTOR'S BOX</h2>
+                    <div class="product-price">$199.99</div>
+                    <p class="product-description">
+                        Exclusive collector's box including a 4K Blu-ray, art book, sandworm model, and premium lithographs. Limited to 5000 units worldwide.
+                    </p>
+                    <div class="product-meta">
+                        <span><i class="bi bi-box"></i> Only 234 left</span>
+                        <span><i class="bi bi-star-fill"></i> 4.9 (128 reviews)</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-cart"><i class="bi bi-cart-plus"></i> ADD TO CART</button>
+                        <button class="btn-wishlist"><i class="bi bi-heart"></i> WISHLIST</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <span class="product-card-badge new">NEW</span>
+                    <div class="product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1598899134739-24c46f58b9c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Product">
+                    </div>
+                    <div class="product-card-content">
+                        <div class="product-card-category">APPAREL</div>
+                        <h3>Interstellar Hoodie</h3>
+                        <div class="product-card-price">$49.99</div>
+                        <div class="product-rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                            (89)
+                        </div>
+                        <div class="product-actions-card">
+                            <button class="btn-add-cart">ADD TO CART</button>
+                            <button class="btn-quick-view"><i class="bi bi-eye"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <span class="product-card-badge sale">SALE</span>
+                    <div class="product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Product">
+                    </div>
+                    <div class="product-card-content">
+                        <div class="product-card-category">POSTERS</div>
+                        <h3>Dune: Part Two Poster</h3>
+                        <div class="product-card-price">
+                            $24.99
+                            <span class="original">$39.99</span>
+                        </div>
+                        <div class="product-rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            (234)
+                        </div>
+                        <div class="product-actions-card">
+                            <button class="btn-add-cart">ADD TO CART</button>
+                            <button class="btn-quick-view"><i class="bi bi-eye"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1574267432553-4b462808be0f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Product">
+                    </div>
+                    <div class="product-card-content">
+                        <div class="product-card-category">COLLECTIBLES</div>
+                        <h3>Batman Statue</h3>
+                        <div class="product-card-price">$89.99</div>
+                        <div class="product-rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                            (67)
+                        </div>
+                        <div class="product-actions-card">
+                            <button class="btn-add-cart">ADD TO CART</button>
+                            <button class="btn-quick-view"><i class="bi bi-eye"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <span class="product-card-badge new">NEW</span>
+                    <div class="product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1543536448-d209d2d13a1c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Product">
+                    </div>
+                    <div class="product-card-content">
+                        <div class="product-card-category">BLU-RAY</div>
+                        <h3>Oppenheimer 4K Collection</h3>
+                        <div class="product-card-price">$34.99</div>
+                        <div class="product-rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                            (156)
+                        </div>
+                        <div class="product-actions-card">
+                            <button class="btn-add-cart">ADD TO CART</button>
+                            <button class="btn-quick-view"><i class="bi bi-eye"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Product">
+                    </div>
+                    <div class="product-card-content">
+                        <div class="product-card-category">APPAREL</div>
+                        <h3>Inception T-Shirt</h3>
+                        <div class="product-card-price">$24.99</div>
+                        <div class="product-rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                            (45)
+                        </div>
+                        <div class="product-actions-card">
+                            <button class="btn-add-cart">ADD TO CART</button>
+                            <button class="btn-quick-view"><i class="bi bi-eye"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <span class="product-card-badge sale">SALE</span>
+                    <div class="product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1534447677768-be436bb8a87b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Product">
+                    </div>
+                    <div class="product-card-content">
+                        <div class="product-card-category">ACCESSORIES</div>
+                        <h3>The Dark Knight Ring</h3>
+                        <div class="product-card-price">
+                            $19.99
+                            <span class="original">$29.99</span>
+                        </div>
+                        <div class="product-rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            (312)
+                        </div>
+                        <div class="product-actions-card">
+                            <button class="btn-add-cart">ADD TO CART</button>
+                            <button class="btn-quick-view"><i class="bi bi-eye"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card">
+                    <div class="product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Product">
+                    </div>
+                    <div class="product-card-content">
+                        <div class="product-card-category">POSTERS</div>
+                        <h3>Dune: Part One Poster</h3>
+                        <div class="product-card-price">$19.99</div>
+                        <div class="product-rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                            (78)
+                        </div>
+                        <div class="product-actions-card">
+                            <button class="btn-add-cart">ADD TO CART</button>
+                            <button class="btn-quick-view"><i class="bi bi-eye"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card">
+                    <div class="product-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1598899134739-24c46f58b9c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Product">
+                    </div>
+                    <div class="product-card-content">
+                        <div class="product-card-category">BLU-RAY</div>
+                        <h3>Interstellar 4K</h3>
+                        <div class="product-card-price">$29.99</div>
+                        <div class="product-rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            (567)
+                        </div>
+                        <div class="product-actions-card">
+                            <button class="btn-add-cart">ADD TO CART</button>
+                            <button class="btn-quick-view"><i class="bi bi-eye"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    <nav class="pagination">
+        <ul style="display: flex; gap: 0.5rem; list-style: none; justify-content: center;">
+            <li class="page-item"><a href="#" class="page-link"><i class="bi bi-chevron-left"></i></a></li>
+            <li class="page-item active"><a href="#" class="page-link">1</a></li>
+            <li class="page-item"><a href="#" class="page-link">2</a></li>
+            <li class="page-item"><a href="#" class="page-link">3</a></li>
+            <li class="page-item"><a href="#" class="page-link">4</a></li>
+            <li class="page-item"><a href="#" class="page-link">5</a></li>
+            <li class="page-item"><a href="#" class="page-link"><i class="bi bi-chevron-right"></i></a></li>
+        </ul>
+    </nav>
+</div>
+
+@section Scripts {
+    <script>
+        // Category tabs functionality
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Product card hover effects
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Add to cart buttons
+        document.querySelectorAll('.btn-add-cart, .btn-cart').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                alert('Item added to cart!');
+            });
+        });
+
+        // Wishlist buttons
+        document.querySelectorAll('.btn-wishlist, .btn-quick-view').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (this.classList.contains('btn-wishlist')) {
+                    alert('Added to wishlist!');
+                } else {
+                    alert('Quick view coming soon!');
+                }
+            });
+        });
+    </script>
+}

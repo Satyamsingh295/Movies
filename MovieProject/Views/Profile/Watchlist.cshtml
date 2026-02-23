@@ -1,0 +1,34 @@
+﻿@model IEnumerable<MovieApp.Models.Entities.UserMovie>
+
+@{
+    ViewData["Title"] = "My Watchlist";
+}
+
+<h1>My Watchlist</h1>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Your watchlist is empty.
+        <a asp-controller="Movies" asp-action="Index">Browse Movies to add</a>
+    </div>
+}
+else
+{
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-3 mb-3">
+                <div class="card">
+                    <img src="@(string.IsNullOrEmpty(item.Movie?.PosterPath) ? "/images/no-poster.jpg" : item.Movie.PosterPath)"
+                         class="card-img-top" alt="@item.Movie?.Title">
+                    <div class="card-body">
+                        <h6>@item.Movie?.Title</h6>
+                        <a asp-controller="Movies" asp-action="Details" asp-route-id="@item.MovieId"
+                           class="btn btn-sm btn-primary w-100">View Details</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

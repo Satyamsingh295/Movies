@@ -1,0 +1,39 @@
+﻿@model IEnumerable<MovieApp.Models.Entities.UserMovie>
+
+@{
+    ViewData["Title"] = "Watched History";
+}
+
+<h1>Watched History</h1>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        You haven't watched any movies yet.
+        <a asp-controller="Movies" asp-action="Index">Browse Movies</a>
+    </div>
+}
+else
+{
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-3 mb-3">
+                <div class="card">
+                    <img src="@(string.IsNullOrEmpty(item.Movie?.PosterPath) ? "/images/no-poster.jpg" : item.Movie.PosterPath)"
+                         class="card-img-top" alt="@item.Movie?.Title">
+                    <div class="card-body">
+                        <h6>@item.Movie?.Title</h6>
+                        <small>Watched: @item.WatchedDate?.ToShortDateString()</small><br />
+                        @if (item.UserRating.HasValue)
+                        {
+                            <span>Your Rating: @item.UserRating/10</span>
+                        }
+                        <a asp-controller="Movies" asp-action="Details" asp-route-id="@item.MovieId"
+                           class="btn btn-sm btn-primary mt-2 w-100">View Details</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

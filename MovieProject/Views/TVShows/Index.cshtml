@@ -1,0 +1,560 @@
+﻿@model MovieApp.Models.ViewModels.TVShowIndexViewModel
+
+@{
+    ViewData["Title"] = "TV Shows - CINEVERSE";
+}
+
+<style>
+    /* ===== PAGE HEADER ===== */
+    .page-header {
+        background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        padding: 4rem 0;
+        border-bottom: 1px solid var(--border-color);
+        margin-bottom: 3rem;
+    }
+
+    .page-title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+        .page-title span {
+            color: var(--accent);
+        }
+
+    .page-description {
+        color: var(--text-secondary);
+        font-size: 1.2rem;
+        max-width: 600px;
+        line-height: 1.6;
+    }
+
+    /* ===== FEATURED TV SHOW ===== */
+    .featured-show {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        margin-bottom: 3rem;
+        padding: 2rem;
+    }
+
+    .featured-grid {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 2rem;
+        align-items: center;
+    }
+
+    .featured-poster {
+        width: 100%;
+        border: 1px solid var(--border-color);
+    }
+
+    .featured-info h3 {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .featured-meta {
+        display: flex;
+        gap: 2rem;
+        margin-bottom: 1rem;
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+    }
+
+        .featured-meta i {
+            color: var(--accent);
+        }
+
+    .featured-description {
+        color: var(--text-secondary);
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+    }
+
+    .featured-progress {
+        margin: 1.5rem 0;
+    }
+
+    .progress-label {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+    }
+
+    .progress-bar {
+        height: 8px;
+        background: var(--bg-hover);
+        border: 1px solid var(--border-color);
+    }
+
+    .progress-fill {
+        height: 100%;
+        width: 75%;
+        background: var(--accent);
+    }
+
+    .next-episode {
+        background: var(--bg-hover);
+        border: 1px solid var(--border-color);
+        padding: 1rem;
+        margin-top: 1rem;
+    }
+
+        .next-episode h4 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .next-episode p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+    /* ===== FILTERS SECTION ===== */
+    .filters-section {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .filters-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .filter-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        font-weight: 500;
+        text-transform: uppercase;
+    }
+
+    .filter-input, .filter-select {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        background: var(--input-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text-primary);
+        font-size: 0.95rem;
+    }
+
+        .filter-input:focus, .filter-select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+    .filter-select {
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+    }
+
+    .filter-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .results-count {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+    }
+
+        .results-count strong {
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+    .btn-reset {
+        background: transparent;
+        border: 1px solid var(--border-color);
+        color: var(--text-secondary);
+        padding: 0.75rem 1.5rem;
+        cursor: pointer;
+    }
+
+        .btn-reset:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+    /* ===== TV SHOWS GRID ===== */
+    .shows-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    .show-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        transition: var(--transition);
+        cursor: pointer;
+        position: relative;
+    }
+
+        .show-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: var(--shadow-lg);
+        }
+
+    .show-badge {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        background: var(--accent);
+        color: white;
+        padding: 0.25rem 1rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        z-index: 2;
+    }
+
+    .show-poster {
+        width: 100%;
+        aspect-ratio: 2/3;
+        object-fit: cover;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .show-info {
+        padding: 1.5rem;
+    }
+
+    .show-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .show-meta {
+        display: flex;
+        justify-content: space-between;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .show-rating {
+        color: #fbbf24;
+    }
+
+    .show-details {
+        display: flex;
+        gap: 1rem;
+        margin-top: 0.5rem;
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+    }
+
+        .show-details i {
+            color: var(--accent);
+        }
+
+    /* ===== PAGINATION ===== */
+    .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 3rem;
+    }
+
+    .page-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 40px;
+        height: 40px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        color: var(--text-secondary);
+        text-decoration: none;
+    }
+
+        .page-link:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+    .page-item.active .page-link {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: white;
+    }
+
+    /* ===== EMPTY STATE ===== */
+    .empty-state {
+        text-align: center;
+        padding: 4rem;
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        margin: 3rem 0;
+    }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+    /* ===== RESPONSIVE ===== */
+    @@media (max-width: 1024px) {
+        .shows-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .featured-grid {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        .featured-poster {
+            max-width: 200px;
+            margin: 0 auto;
+        }
+
+        .shows-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .filter-actions {
+            flex-direction: column;
+            gap: 1rem;
+            align-items: stretch;
+        }
+    }
+</style>
+
+<!-- Page Header -->
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">
+            <span>TV SHOWS</span> COLLECTION
+        </h1>
+        <p class="page-description">
+            Discover the best TV series from around the world. Track your progress and never miss an episode.
+        </p>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Featured TV Show -->
+    <div class="featured-show">
+        <div class="featured-grid">
+            <img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                 alt="Featured Show" class="featured-poster">
+            <div class="featured-info">
+                <h3>HOUSE OF THE DRAGON</h3>
+                <div class="featured-meta">
+                    <span><i class="bi bi-calendar"></i> 2024</span>
+                    <span><i class="bi bi-collection"></i> Season 2</span>
+                    <span><i class="bi bi-star-fill" style="color: gold;"></i> 8.9</span>
+                </div>
+                <p class="featured-description">
+                    An internal succession war begins within the Targaryen family after King Viserys I declares his daughter Rhaenyra as the heir to the Iron Throne, causing dissent among those who favor his eldest son.
+                </p>
+
+                <div class="featured-progress">
+                    <div class="progress-label">
+                        <span>Season 2 Progress</span>
+                        <span>6/10 episodes</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%;"></div>
+                    </div>
+                </div>
+
+                <div class="next-episode">
+                    <h4><i class="bi bi-calendar-check"></i> NEXT EPISODE</h4>
+                    <p>Episode 7 - "The Red Dragon" - Premieres in 3 days</p>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button class="btn-primary btn" onclick="continueWatching(1)">
+                        <i class="bi bi-play-circle"></i> CONTINUE WATCHING
+                    </button>
+                    <button class="btn-outline btn" onclick="addToWatchlist(1)">
+                        <i class="bi bi-plus-lg"></i> ADD TO LIST
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="filters-section">
+        <form asp-action="Index" method="get" id="filterForm">
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label><i class="bi bi-search"></i> SEARCH</label>
+                    <input type="text" name="searchString" class="filter-input" placeholder="Search TV shows..." value="@Model.SearchString">
+                </div>
+
+                <div class="filter-group">
+                    <label><i class="bi bi-tags"></i> GENRE</label>
+                    <select name="genreId" class="filter-select">
+                        <option value="">All Genres</option>
+                        @foreach (var genre in Model.Genres)
+                        {
+                            <option value="@genre.Id" selected="@(genre.Id == Model.SelectedGenreId)">
+                                @genre.Name
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label><i class="bi bi-calendar"></i> YEAR</label>
+                    <select name="year" class="filter-select">
+                        <option value="">All Years</option>
+                        @for (int year = DateTime.Now.Year; year >= 1950; year--)
+                        {
+                            <option value="@year">@year</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label><i class="bi bi-star"></i> MIN RATING</label>
+                    <select name="minRating" class="filter-select">
+                        <option value="">Any Rating</option>
+                        <option value="9">9+</option>
+                        <option value="8">8+</option>
+                        <option value="7">7+</option>
+                        <option value="6">6+</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="filter-actions">
+                <div class="results-count">
+                    <strong>@Model.TVShows.Count()</strong> TV shows found
+                </div>
+
+                <div class="filter-buttons">
+                    <button type="submit" class="btn-primary btn">APPLY FILTERS</button>
+                    <a href="@Url.Action("Index")" class="btn-reset">RESET</a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- TV Shows Grid -->
+    @if (!Model.TVShows.Any())
+    {
+        <div class="empty-state">
+            <i class="bi bi-tv"></i>
+            <h3>No TV Shows Found</h3>
+            <p>Try adjusting your filters or search criteria</p>
+            <a href="@Url.Action("Index")" class="btn-primary btn">CLEAR FILTERS</a>
+        </div>
+    }
+    else
+    {
+        <div class="shows-grid">
+            @foreach (var show in Model.TVShows)
+            {
+                <div class="show-card" onclick="location.href='@Url.Action("Details", new { id = show.Id })'">
+                    @if (show.VoteAverage >= 8)
+                    {
+                        <div class="show-badge">
+                            <i class="bi bi-star-fill"></i> TOP RATED
+                        </div>
+                    }
+                    <img src="@(show.PosterPath ?? "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80")"
+                         alt="@show.Title" class="show-poster">
+                    <div class="show-info">
+                        <h3 class="show-title">@show.Title</h3>
+                        <div class="show-meta">
+                            <span><i class="bi bi-calendar"></i> @(show.FirstAirDate?.Year ?? 2024)</span>
+                            <span class="show-rating">
+                                <i class="bi bi-star-fill"></i> @(show.VoteAverage?.ToString("F1") ?? "0.0")
+                            </span>
+                        </div>
+                        <div class="show-details">
+                            <span><i class="bi bi-collection"></i> @(show.NumberOfSeasons ?? 1) Seasons</span>
+                            <span><i class="bi bi-film"></i> @(show.NumberOfEpisodes ?? 0) Episodes</span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <!-- Pagination -->
+    @if (Model.TVShows.Count() > 12)
+    {
+        <nav class="pagination">
+            <ul style="display: flex; gap: 0.5rem; list-style: none;">
+                <li class="page-item"><a href="#" class="page-link"><i class="bi bi-chevron-left"></i></a></li>
+                <li class="page-item active"><a href="#" class="page-link">1</a></li>
+                <li class="page-item"><a href="#" class="page-link">2</a></li>
+                <li class="page-item"><a href="#" class="page-link">3</a></li>
+                <li class="page-item"><a href="#" class="page-link">4</a></li>
+                <li class="page-item"><a href="#" class="page-link"><i class="bi bi-chevron-right"></i></a></li>
+            </ul>
+        </nav>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        function continueWatching(id) {
+            showNotification('Continuing where you left off...', 'info');
+        }
+
+        function addToWatchlist(id) {
+            showNotification('Added to watchlist!', 'success');
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: ${type === 'success' ? 'var(--accent-success)' : 'var(--accent)'};
+                color: white;
+                padding: 1rem 2rem;
+                border: 1px solid var(--border-color);
+                z-index: 9999;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+    </script>
+}

@@ -1,0 +1,395 @@
+﻿@using MovieApp.Models.ViewModels
+@model RegisterViewModel
+
+@{
+    ViewData["Title"] = "Create Account - Cineverse";
+    Layout = "_Layout";
+}
+
+<style>
+    /* ===== RESET & VARIABLES ===== */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    :root {
+        --bg-primary: #0a0c0f;
+        --bg-card: #1a1e24;
+        --text-primary: #ffffff;
+        --text-secondary: #9ca3af;
+        --accent: #3b82f6;
+        --border-color: #2a2f37;
+        --input-bg: #14181c;
+    }
+
+    body {
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.5;
+        font-weight: 400;
+    }
+
+    /* Clean, straight fonts - no tilt, no italic */
+    h1, h2, h3, h4, h5, h6, p, a, span, div, input, button {
+        font-style: normal;
+        text-transform: none;
+        letter-spacing: normal;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .auth-wrapper {
+        min-height: calc(100vh - 200px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+    }
+
+    .auth-container {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    /* ===== HEADER SECTION ===== */
+    .auth-header {
+        margin-bottom: 2rem;
+    }
+
+    .auth-pre-title {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+
+    .auth-title {
+        font-size: 3rem;
+        font-weight: 700;
+        line-height: 1.1;
+        margin-bottom: 0.5rem;
+        color: var(--text-primary);
+    }
+
+    .auth-subtitle {
+        color: var(--text-secondary);
+        font-size: 1rem;
+        line-height: 1.5;
+        margin-bottom: 1.5rem;
+    }
+
+    /* ===== FORM STYLES ===== */
+    .auth-form {
+        width: 100%;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+        display: block;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 1rem;
+        background: var(--input-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text-primary);
+        font-size: 1rem;
+        font-weight: 400;
+        transition: border-color 0.2s ease;
+    }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.5;
+        }
+
+    /* ===== PASSWORD REQUIREMENTS ===== */
+    .password-requirements {
+        margin-top: 0.5rem;
+        font-size: 0.85rem;
+    }
+
+    .requirement-item {
+        color: var(--text-secondary);
+        margin-bottom: 0.2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+
+        .requirement-item.valid {
+            color: var(--accent);
+        }
+
+        .requirement-item i {
+            font-size: 0.9rem;
+        }
+
+    /* ===== BUTTONS ===== */
+    .button-group {
+        display: flex;
+        gap: 1rem;
+        margin: 2rem 0;
+    }
+
+    .btn-outline {
+        background: transparent;
+        border: 1px solid var(--border-color);
+        color: var(--text-primary);
+        padding: 0.8rem 2rem;
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        flex: 1;
+    }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+    .btn-primary {
+        background: var(--accent);
+        border: none;
+        color: white;
+        padding: 0.8rem 2rem;
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: opacity 0.2s ease;
+        flex: 1;
+    }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+    /* ===== LINKS ===== */
+    .auth-link {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        margin-top: 1rem;
+    }
+
+        .auth-link i {
+            font-size: 1.1rem;
+        }
+
+        .auth-link:hover {
+            color: var(--accent);
+        }
+
+    .auth-footer {
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border-color);
+        text-align: center;
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+    }
+
+        .auth-footer a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+            .auth-footer a:hover {
+                color: var(--accent);
+            }
+
+    /* ===== VALIDATION ERRORS ===== */
+    .validation-summary {
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid var(--accent);
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        color: var(--text-primary);
+        font-size: 0.9rem;
+    }
+
+    .text-danger {
+        color: #ef4444;
+        font-size: 0.85rem;
+        margin-top: 0.3rem;
+        display: block;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @@media (max-width: 768px) {
+        .auth-title {
+            font-size: 2.5rem;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        .button-group {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="auth-wrapper">
+    <div class="auth-container">
+        <!-- Header Section - Exact match to reference -->
+        <div class="auth-header">
+            <div class="auth-pre-title">Create new account.</div>
+            <h1 class="auth-title">JOIN FOR FREE</h1>
+            <p class="auth-subtitle">
+                Unleash the traveler inside YOU, Enjoy your Dream Vacation
+            </p>
+            <p class="auth-subtitle" style="font-size: 0.95rem; color: var(--text-secondary);">
+                Get started with the easiest and most secure website to buy travel tickets.
+            </p>
+        </div>
+
+        <!-- Registration Form -->
+        <form asp-action="Register" method="post" class="auth-form" id="registerForm">
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="FirstName" class="form-label">First Name</label>
+                    <input asp-for="FirstName" class="form-input" placeholder="John">
+                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="LastName" class="form-label">Last Name</label>
+                    <input asp-for="LastName" class="form-input" placeholder="Doe">
+                    <span asp-validation-for="LastName" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Email" class="form-label">Email or Phone No</label>
+                <input asp-for="Email" class="form-input" type="email" placeholder="Enter your email or phone">
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Password" class="form-label">Create New Password</label>
+                <input asp-for="Password" class="form-input" type="password" placeholder="Create a password" id="password">
+                <span asp-validation-for="Password" class="text-danger"></span>
+
+                <!-- Password Requirements -->
+                <div class="password-requirements" id="passwordRequirements">
+                    <div class="requirement-item" id="reqLength">
+                        <i class="bi bi-circle"></i> At least 6 characters
+                    </div>
+                    <div class="requirement-item" id="reqLower">
+                        <i class="bi bi-circle"></i> At least one lowercase letter
+                    </div>
+                    <div class="requirement-item" id="reqUpper">
+                        <i class="bi bi-circle"></i> At least one uppercase letter
+                    </div>
+                    <div class="requirement-item" id="reqNumber">
+                        <i class="bi bi-circle"></i> At least one number
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ConfirmPassword" class="form-label">Confirm Password</label>
+                <input asp-for="ConfirmPassword" class="form-input" type="password" placeholder="Confirm your password" id="confirmPassword">
+                <span asp-validation-for="ConfirmPassword" class="text-danger" id="confirmError"></span>
+            </div>
+
+            <!-- Button Group - Exact match to reference -->
+            <div class="button-group">
+                <button type="submit" name="action" value="explore" class="btn-outline">Explore more</button>
+                <button type="submit" name="action" value="continue" class="btn-primary">Continue</button>
+            </div>
+        </form>
+
+        <!-- Login Link - Exact match to reference -->
+        <a asp-action="Login" class="auth-link">
+            Already a Member? Log in <i class="bi bi-arrow-right"></i>
+        </a>
+
+        <!-- Footer Link - Exact match to reference -->
+        <div class="auth-footer">
+            <a asp-action="Login">Create Account</a> · <a href="/">Visit site</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        // Password strength checker
+        const password = document.getElementById('password');
+        const confirmPassword = document.getElementById('confirmPassword');
+
+        function checkPasswordStrength() {
+            const value = password.value;
+
+            // Check requirements
+            const hasLength = value.length >= 6;
+            const hasLower = /[a-z]/.test(value);
+            const hasUpper = /[A-Z]/.test(value);
+            const hasNumber = /[0-9]/.test(value);
+
+            // Update requirement icons
+            document.getElementById('reqLength').innerHTML = `<i class="bi bi-${hasLength ? 'check-circle-fill' : 'circle'}"></i> At least 6 characters`;
+            document.getElementById('reqLength').className = hasLength ? 'requirement-item valid' : 'requirement-item';
+
+            document.getElementById('reqLower').innerHTML = `<i class="bi bi-${hasLower ? 'check-circle-fill' : 'circle'}"></i> At least one lowercase letter`;
+            document.getElementById('reqLower').className = hasLower ? 'requirement-item valid' : 'requirement-item';
+
+            document.getElementById('reqUpper').innerHTML = `<i class="bi bi-${hasUpper ? 'check-circle-fill' : 'circle'}"></i> At least one uppercase letter`;
+            document.getElementById('reqUpper').className = hasUpper ? 'requirement-item valid' : 'requirement-item';
+
+            document.getElementById('reqNumber').innerHTML = `<i class="bi bi-${hasNumber ? 'check-circle-fill' : 'circle'}"></i> At least one number`;
+            document.getElementById('reqNumber').className = hasNumber ? 'requirement-item valid' : 'requirement-item';
+        }
+
+        // Check password match
+        function checkPasswordMatch() {
+            if (confirmPassword.value) {
+                if (password.value === confirmPassword.value) {
+                    document.getElementById('confirmError').innerHTML = '';
+                    confirmPassword.style.borderColor = 'var(--accent)';
+                } else {
+                    document.getElementById('confirmError').innerHTML = 'Passwords do not match';
+                    confirmPassword.style.borderColor = '#ef4444';
+                }
+            }
+        }
+
+        password.addEventListener('input', checkPasswordStrength);
+        confirmPassword.addEventListener('input', checkPasswordMatch);
+    </script>
+}
